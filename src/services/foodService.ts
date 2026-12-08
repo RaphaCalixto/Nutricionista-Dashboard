@@ -44,7 +44,7 @@ export async function fetchCustomFoods(): Promise<FoodItem[]> {
     const { data, error } = await supabase
       .from('custom_foods')
       .select('*')
-      .eq('user_id', safeUserId)
+      .eq('owner_id', safeUserId)
       .order('name');
 
     if (!error && data) {
@@ -109,7 +109,7 @@ export async function saveCustomFood(food: FoodItem): Promise<FoodItem> {
   try {
     await supabase.from('custom_foods').upsert({
       id: savedFood.id,
-      user_id: sanitizeDbIdentifier(userId),
+      owner_id: sanitizeDbIdentifier(userId),
       name: savedFood.name,
       category: savedFood.category || 'Personalizados',
       base_qty: savedFood.baseQty || 100,
@@ -138,7 +138,7 @@ export async function deleteCustomFood(id: string): Promise<void> {
   if (!isUUID(id) || !safeUserId) return;
 
   try {
-    await supabase.from('custom_foods').delete().eq('id', id).eq('user_id', safeUserId);
+    await supabase.from('custom_foods').delete().eq('id', id).eq('owner_id', safeUserId);
   } catch {}
 }
 
