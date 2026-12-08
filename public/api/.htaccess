@@ -1,0 +1,17 @@
+# Proteção do diretório de APIs e logs do NutriPlan Pro
+<IfModule mod_authz_core.c>
+  # Bloqueia acesso direto a arquivos de dados sensíveis, logs, backups e helpers internos
+  <FilesMatch "(\.(json|log|txt|env|bak|swp|md|sql)$|^_)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(\.(json|log|txt|env|bak|swp|md|sql)$|^_)">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+# Desativa listagem de diretório
+Options -Indexes
