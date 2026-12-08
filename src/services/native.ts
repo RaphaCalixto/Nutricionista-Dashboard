@@ -57,9 +57,13 @@ export async function initNativeShell(): Promise<void> {
   }
 
   try {
-    await StatusBar.setOverlaysWebView({ overlay: false });
-    await StatusBar.setStyle({ style: Style.Dark });
-    if (platform === 'android') {
+    if (platform === 'ios') {
+      // Edge-to-edge under notch/Dynamic Island; .safe-top pads the white sticky Navbar
+      await StatusBar.setOverlaysWebView({ overlay: true });
+      await StatusBar.setStyle({ style: Style.Light });
+    } else if (platform === 'android') {
+      await StatusBar.setOverlaysWebView({ overlay: false });
+      await StatusBar.setStyle({ style: Style.Dark });
       await StatusBar.setBackgroundColor({ color: '#059669' });
     }
   } catch (err) {

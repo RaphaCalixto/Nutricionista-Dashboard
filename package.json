@@ -10,14 +10,19 @@
     "preview": "vite preview",
     "mobile:assets": "node scripts/generate-mobile-assets.mjs && npx capacitor-assets generate --android --iconBackgroundColor #059669 --iconBackgroundColorDark #047857 --splashBackgroundColor #0f172a --splashBackgroundColorDark #0f172a",
     "mobile:sync": "npm run build && npx cap sync android",
+    "mobile:sync:all": "npm run build && npx cap sync",
     "mobile:open": "npx cap open android",
     "mobile:run": "npm run build && npx cap run android",
-    "mobile:bump": "node scripts/bump-android-version.mjs"
+    "mobile:bump": "node scripts/bump-mobile-version.mjs",
+    "ios:assets": "node scripts/generate-mobile-assets.mjs && npx capacitor-assets generate --ios --iconBackgroundColor #059669 --iconBackgroundColorDark #047857 --splashBackgroundColor #0f172a --splashBackgroundColorDark #0f172a",
+    "ios:sync": "npm run build && npx cap sync ios",
+    "ios:open": "npx cap open ios"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.1.0",
+    "@capacitor/ios": "^9.1.0",
     "@capacitor/keyboard": "^9.0.0",
     "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",
