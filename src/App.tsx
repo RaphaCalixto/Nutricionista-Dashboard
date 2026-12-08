@@ -44,6 +44,7 @@ import {
   setCurrentSession,
   logoutUser
 } from './services/auth';
+import { registerAndroidBackHandler } from './services/native';
 
 import {
   getPatients,
@@ -489,6 +490,67 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Native Android hardware/gesture back button integration
+  const navSnapshotRef = useRef({
+    isSubscriptionModalOpen: false,
+    isPatientModalOpen: false,
+    isAppointmentModalOpen: false,
+    hasPrintable: false,
+    hasDietEdit: false,
+    hasSelectedPatient: false,
+    currentTab: 'dashboard' as NavTab,
+  });
+
+  navSnapshotRef.current = {
+    isSubscriptionModalOpen,
+    isPatientModalOpen,
+    isAppointmentModalOpen,
+    hasPrintable: Boolean(printableDoc || dietPlanToPrint),
+    hasDietEdit: Boolean(dietPlanToEdit),
+    hasSelectedPatient: Boolean(selectedPatient),
+    currentTab,
+  };
+
+  useEffect(() => {
+    return registerAndroidBackHandler(() => {
+      const snap = navSnapshotRef.current;
+
+      if (snap.isSubscriptionModalOpen) {
+        setIsSubscriptionModalOpen(false);
+        return true;
+      }
+      if (snap.isPatientModalOpen) {
+        setIsPatientModalOpen(false);
+        return true;
+      }
+      if (snap.isAppointmentModalOpen) {
+        setIsAppointmentModalOpen(false);
+        return true;
+      }
+      if (snap.hasPrintable) {
+        setPrintableDoc(null);
+        setDietPlanToPrint(null);
+        return true;
+      }
+      if (snap.currentTab === 'diet_planner' && snap.hasSelectedPatient) {
+        setDietPlanToEdit(null);
+        setCurrentTab('patients');
+        return true;
+      }
+      if (snap.hasSelectedPatient) {
+        setSelectedPatient(null);
+        return true;
+      }
+      if (snap.currentTab !== 'dashboard') {
+        setCurrentTab('dashboard');
+        return true;
+      }
+
+      // Already on root Dashboard: let native handler minimize the app
+      return false;
+    });
+  }, []);
+
   // Always scroll to top when changing tabs, opening patient records, or entering planner
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -895,7 +957,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen flex bg-slate-50 font-sans text-slate-900">
+    <div className="min-h-[100dvh] flex bg-slate-50 font-sans text-slate-900">
       {/* Sidebar */}
       <Sidebar
         currentTab={currentTab}

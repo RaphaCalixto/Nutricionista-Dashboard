@@ -1,15 +1,26 @@
 {
   "name": "nutri",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "mobile:assets": "node scripts/generate-mobile-assets.mjs && npx capacitor-assets generate --android --iconBackgroundColor #059669 --iconBackgroundColorDark #047857 --splashBackgroundColor #0f172a --splashBackgroundColorDark #0f172a",
+    "mobile:sync": "npm run build && npx cap sync android",
+    "mobile:open": "npx cap open android",
+    "mobile:run": "npm run build && npx cap run android",
+    "mobile:bump": "node scripts/bump-android-version.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/keyboard": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
     "@clerk/clerk-react": "^5.61.10",
     "@clerk/react": "^6.17.2",
     "@supabase/supabase-js": "^2.116.0",
@@ -25,6 +36,8 @@
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",

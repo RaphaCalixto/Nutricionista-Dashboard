@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import { registerSW } from 'virtual:pwa-register';
+import { isNativeApp } from './native';
 
-// Register Service Worker with automatic updates
+// Register Service Worker with automatic updates (Web/PWA only)
 export function initPWAAutoUpdate() {
+  if (isNativeApp()) {
+    return;
+  }
   if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
     const updateSW = registerSW({
       immediate: true,
@@ -50,11 +54,17 @@ export interface BeforeInstallPromptEvent extends Event {
 }
 
 export function usePWAInstall() {
+  const native = isNativeApp();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState<boolean>(false);
+  const [isInstalled, setIsInstalled] = useState<boolean>(native);
   const [isIOS, setIsIOS] = useState<boolean>(false);
 
   useEffect(() => {
+    if (native) {
+      setIsInstalled(true);
+      return;
+    }
+
     // Check if already running in standalone mode (installed PWA)
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||

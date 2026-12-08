@@ -78,7 +78,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
   return (
     <>
       {/* FIXED BOTTOM NAVIGATION BAR (Mobile / Tablet) */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-3 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-3 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
         <div className="flex items-center justify-around max-w-lg mx-auto">
           {/* Dashboard */}
           <button
@@ -208,7 +208,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
             )}
 
             {/* Navigation List */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-1.5 divide-y divide-slate-100/80">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-1.5 divide-y divide-slate-100/80">
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 pt-1 pb-1">
                 Todas as Seções do Sistema
               </div>
@@ -278,7 +278,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
             )}
 
             {/* Profile & Logout Section */}
-            <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+            <div className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200 bg-slate-50 flex items-center justify-between">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
                   {initials || <UserIcon className="w-5 h-5" />}

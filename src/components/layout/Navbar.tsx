@@ -35,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const capitalizedDate = todayFormatted.charAt(0).toUpperCase() + todayFormatted.slice(1);
 
   return (
-    <header className="min-h-16 py-2.5 bg-white border-b border-slate-200 sticky top-0 z-20 px-3.5 sm:px-6 flex items-center justify-between gap-2.5 sm:gap-3.5 shadow-2xs">
+    <header className="min-h-16 py-2.5 bg-white border-b border-slate-200 sticky top-0 z-20 px-3.5 sm:px-6 flex items-center justify-between gap-2.5 sm:gap-3.5 shadow-2xs safe-top">
       {/* Left Section: Date on tablets/desktop, or Status Badge on mobile (< sm) */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {/* Date: Shown on tablet/desktop (sm+), hidden on mobile to avoid overlapping content */}

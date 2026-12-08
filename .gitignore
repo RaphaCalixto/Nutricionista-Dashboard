@@ -29,6 +29,25 @@ google-services.json
 GoogleService-Info.plist
 play-service-account*.json
 
+# iOS / Xcode build outputs
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+*.ipa
+*.xcarchive
+*.dSYM.zip
+ios/App/ExportOptions.plist
+
+# Android / Gradle build outputs
+android/.gradle/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+
 # Planning working files
 task_plan.md
 findings.md

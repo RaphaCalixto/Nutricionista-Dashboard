@@ -3,6 +3,7 @@
  */
 
 import { DEMO_USER, getAuthAccessToken } from './auth';
+import { resolveApiUrl } from './native';
 import { supabase } from './supabase';
 import type { User } from '../types';
 
@@ -346,7 +347,7 @@ export async function checkAsaasPayment(
     // Anti-cache param
     params.set('_t', Date.now().toString());
 
-    const response = await fetch(`/api/verify-payment.php?${params.toString()}`, {
+    const response = await fetch(resolveApiUrl(`/api/verify-payment.php?${params.toString()}`), {
       method: 'GET',
       headers: {
         Accept: 'application/json',
@@ -407,7 +408,7 @@ export async function cancelProPlan(user: User): Promise<SubscriptionRecord> {
     const isCpf = savedPayer.replace(/\D/g, '').length >= 11;
 
     if (token) {
-      await fetch('/api/cancel-subscription.php', {
+      await fetch(resolveApiUrl('/api/cancel-subscription.php'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

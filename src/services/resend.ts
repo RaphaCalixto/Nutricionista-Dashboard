@@ -6,6 +6,7 @@
 
 import { escapeHtml } from '../utils/security';
 import { getAuthAccessToken } from './auth';
+import { resolveApiUrl } from './native';
 
 export const SENDER_DOMAIN = 'pacientenutri.com.br';
 export const SUPPORT_EMAIL = 'nutrihealthplan@gmail.com';
@@ -45,7 +46,7 @@ export async function sendClinicalNotificationEmail(
   }
 
   try {
-    const response = await fetch('/api/send-email.php', {
+    const response = await fetch(resolveApiUrl('/api/send-email.php'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
