@@ -98,19 +98,30 @@ CREATE POLICY "supplements_owner_all" ON public.supplements
     )
   );
 
--- CUSTOM FOODS
+-- CUSTOM FOODS (coluna owner_id)
 DROP POLICY IF EXISTS "custom_foods_owner_all" ON public.custom_foods;
 CREATE POLICY "custom_foods_owner_all" ON public.custom_foods
   FOR ALL
-  USING (user_id::text = auth.uid()::text)
-  WITH CHECK (user_id::text = auth.uid()::text);
+  USING (owner_id::text = auth.uid()::text)
+  WITH CHECK (owner_id::text = auth.uid()::text);
 
--- CLINIC PROFILES
-DROP POLICY IF EXISTS "clinic_profiles_owner_all" ON public.clinic_profiles;
-CREATE POLICY "clinic_profiles_owner_all" ON public.clinic_profiles
-  FOR ALL
-  USING (user_id::text = auth.uid()::text)
-  WITH CHECK (user_id::text = auth.uid()::text);
+-- CLINIC PROFILES (suporta user_id ou owner_id automaticamente)
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'clinic_profiles' AND column_name = 'user_id'
+  ) THEN
+    EXECUTE 'DROP POLICY IF EXISTS "clinic_profiles_owner_all" ON public.clinic_profiles';
+    EXECUTE 'CREATE POLICY "clinic_profiles_owner_all" ON public.clinic_profiles FOR ALL USING (user_id::text = auth.uid()::text) WITH CHECK (user_id::text = auth.uid()::text)';
+  ELSIF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'clinic_profiles' AND column_name = 'owner_id'
+  ) THEN
+    EXECUTE 'DROP POLICY IF EXISTS "clinic_profiles_owner_all" ON public.clinic_profiles';
+    EXECUTE 'CREATE POLICY "clinic_profiles_owner_all" ON public.clinic_profiles FOR ALL USING (owner_id::text = auth.uid()::text) WITH CHECK (owner_id::text = auth.uid()::text)';
+  END IF;
+END $$;
 
 -- ============================================================
 -- 3. CUPONS PROMOCIONAIS NO SERVIDOR (ANTI-BYPASS NO CONSOLE)
