@@ -1,24 +1,75 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>NutriPlan Pro | Sistema de Gestão Nutricional</title>
-    <meta name="description" content="Plataforma Clínica de Gestão e Prontuários Nutricionais" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NutriPlan Pro | Software para Nutricionista por R$ 19,90/mês — Web, Android e iOS</title>
+    <meta
+      name="description"
+      content="Monte dietas com tabela TACO, prontuário clínico, gráficos de antropometria, agenda e envio no WhatsApp. Funciona no celular e computador sincronizados. Teste 14 dias grátis sem cartão."
+    />
+    <meta
+      name="keywords"
+      content="software para nutricionista, sistema de nutrição, alternativa ao dietbox, montador de dietas tabela TACO, prontuário nutricional online, app para nutricionista barato, cálculo nutricional"
+    />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#059669" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="NutriPlan Pro" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Social & Paid Traffic Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="NutriPlan Pro" />
+    <meta property="og:title" content="NutriPlan Pro | Software Completo para Nutricionistas por R$ 19,90/mês" />
+    <meta
+      property="og:description"
+      content="Dietas com TACO + API, prontuário, antropometria com gráficos, agenda e PDF no WhatsApp. No celular e no computador, sem aumento surpresa de mensalidade."
+    />
+    <meta property="og:image" content="/screenshots/desktop-dashboard.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/svg+xml" href="/pwa-192x192.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Distinctive Brand Typography: Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) for Organic Google SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NutriPlan Pro",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "inLanguage": "pt-BR",
+        "description": "Sistema clínico completo para nutricionistas com montador de dietas (TACO + API), prontuário, avaliação antropométrica com gráficos, agenda de consultas, prescrição de suplementos e envio em PDF pelo WhatsApp.",
+        "url": "https://pacientenutri.com.br",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Plano Pro Mensal",
+            "price": "29.90",
+            "priceCurrency": "BRL",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plano Pro Anual",
+            "price": "238.80",
+            "priceCurrency": "BRL",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
+  <body class="bg-[#F5F9F7] text-[#0B1714] antialiased selection:bg-emerald-600 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
