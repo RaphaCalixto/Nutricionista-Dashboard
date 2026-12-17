@@ -9,15 +9,17 @@
 ## Estrutura Completa da Branch `Marketing`
 
 ### 1. `Instagram/`
-- **`Instagram/artes/`** — **5 artes prontas para Feed (1080 × 1350 px, 4:5)** com telas reais do NutriPlan Pro (Desktop + Celular):
-  1. `01-preco-vs-concorrentes.png` (R$ 19,90/mês vs R$ 90+ sem reajuste surpresa)
-  2. `02-montador-dietas-taco.png` (Montador de Dietas TACO + macros ao vivo)
-  3. `03-antropometria-evolucao.png` (Antropometria Pollock 3/7, Faulkner e Bioimpedância)
-  4. `04-antes-e-depois-comparador.png` (Comparador Antes & Depois lado a lado)
-  5. `05-consultorio-no-bolso.png` (Web + Android + iOS sincronizados no mesmo banco)
-- **`Instagram/videos/`** — **2 vídeos Reels prontos (1080 × 1920 px, 9:16, 30fps H.264 `.mp4`)**:
-  1. `01-pare-de-pagar-90-reels.mp4`
-  2. `02-consulta-completa-em-minutos-reels.mp4`
+- **`Instagram/artes/` (v1.0 — Minimalista Clínico)** — **5 artes prontas para Feed (`1080 × 1350 px`, 4:5)**
+- **`Instagram/artes-v2/` (v2.0 — Fundos Fotográficos de Alimentos Saudáveis)** — **5 artes prontas (`1080 × 1350 px`, 4:5)** com fotografia culinária editorial (salmão, abacate, bowls mediterrâneos, folhas verdes, berries e sementes):
+  1. `01-preco-vs-concorrentes-v2.png`
+  2. `02-montador-dietas-taco-v2.png`
+  3. `03-antropometria-evolucao-v2.png`
+  4. `04-antes-e-depois-comparador-v2.png`
+  5. `05-consultorio-no-bolso-v2.png`
+- **`Instagram/videos/` (v1.0)** — 2 vídeos Reels (`1080 × 1920 px`)
+- **`Instagram/videos-v2/` (v2.0 — Ritmo Frenético / Geração Dopamina 30 fps + Trilha 128 BPM + SFX)** — 2 vídeos Reels (`1080 × 1920 px`, 9:16, 30fps H.264 + áudio eletrônico + impactos sincronizados + fundos nutricionais):
+  1. `01-pare-de-pagar-90-reels-v2.mp4`
+  2. `02-consulta-completa-em-minutos-reels-v2.mp4`
 - **`Instagram/COPY_E_ROTEIROS_INSTAGRAM.md`** — Legendas prontas, CTAs, hashtags focadas em nutricionistas, roteiros de narração e hipóteses de teste A/B.
 
 ---
@@ -48,10 +50,10 @@
   - `feature-graphic-1024x500.png` (`1024 × 500 px`, PNG 24-bit sem transparência)
   - `screenshots-smartphone/` — **6 capturas `1080 × 1920 px`** (PNG 24-bit sem transparência)
   - `screenshots-tablet/` — **2 capturas `1920 × 1200 px`** (PNG 24-bit sem transparência)
-  - `video-promo-google-play-1920x1080.mp4` (`1920 × 1080 px`, 16:9 para YouTube)
+  - `video-promo-google-play-1920x1080.mp4` (v1.0) e **`video-promo-google-play-v2-1920x1080.mp4`** (v2.0 — cinético 30 fps com fundos nutricionais, animações 3D/HUD e trilha 128 BPM)
   - `DESCRICAO_E_ASO_GOOGLE_PLAY.md` (Nome `<= 30`, Descrição Curta `<= 80`, Descrição Completa `<= 4000`, categoria e tags)
 - **`IOS-Android-MKT/App-Store/`**
   - `screenshots-iphone-6.9/` — **6 capturas `1320 × 2868 px`** (PNG 24-bit sem transparência)
   - `screenshots-ipad-13/` — **2 capturas `2064 × 2752 px`** (PNG 24-bit sem transparência)
-  - `app-preview-iphone-886x1920.mp4` (`886 × 1920 px`, H.264, 30 fps, ~18,75s, áudio estéreo AAC 48 kHz — 100% compatível com App Store Connect)
+  - `app-preview-iphone-886x1920.mp4` (v1.0) e **`app-preview-iphone-v2-886x1920.mp4`** (v2.0 — cinético 30 fps `886 × 1920`, `18s`, H.264 + trilha 128 BPM estéreo AAC 48 kHz)
   - `DESCRICAO_E_ASO_APP_STORE.md` (Nome `<= 30`, Subtítulo `<= 30`, Texto Promocional `<= 170`, Keywords `<= 100 bytes` sem espaços, Descrição `<= 4000`)
