@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import {
   UtensilsCrossed,
   LayoutDashboard,
+  ClipboardList,
   Activity,
+  Camera,
+  Pill,
   Users,
   Calendar,
   Smartphone,
@@ -16,7 +19,10 @@ import { BrowserFrame, PhoneFrame } from './DeviceMockups';
 const TAB_ICONS: Record<string, React.ReactNode> = {
   diet: <UtensilsCrossed className="w-4 h-4" />,
   dashboard: <LayoutDashboard className="w-4 h-4" />,
+  anamnesis: <ClipboardList className="w-4 h-4" />,
   anthropometry: <Activity className="w-4 h-4" />,
+  before_after: <Camera className="w-4 h-4" />,
+  supplements: <Pill className="w-4 h-4" />,
   patients: <Users className="w-4 h-4" />,
   schedule: <Calendar className="w-4 h-4" />,
 };
@@ -85,7 +91,7 @@ export const InteractiveTour: React.FC = () => {
         </div>
 
         {/* Module selector pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap pb-3 mb-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TOUR_SCREENS.map((screen) => {
             const isActive = screen.id === active.id;
             return (
