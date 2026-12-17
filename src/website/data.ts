@@ -82,9 +82,9 @@ export const TOUR_SCREENS: TourScreen[] = [
       'Prontuário unificado com anamnese, dietas e suplementos',
     ],
     desktopImg: '/screenshots/desktop-anthropometry.webp',
-    mobileImg: '/screenshots/mobile-patient-detail.webp',
+    mobileImg: '/screenshots/mobile-anthropometry.webp',
     altDesktop: 'Avaliação antropométrica e gráficos de evolução corporal no NutriPlan Pro',
-    altMobile: 'Prontuário clínico completo da paciente no aplicativo móvel NutriPlan Pro',
+    altMobile: 'Avaliação antropométrica com cards de peso, IMC, gordura e gráfico de evolução no celular NutriPlan Pro',
   },
   {
     id: 'before_after',
