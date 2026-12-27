@@ -157,8 +157,19 @@ export const MobileNav: React.FC<MobileNavProps> = ({
 
           {/* Drawer Panel */}
           <div className="relative bg-white rounded-t-3xl shadow-2xl max-h-[85vh] flex flex-col overflow-hidden border-t border-slate-200 animate-slide-up">
+            {/* Subtle Fresh Fruits Background + Soft Frosted Filter */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35 saturate-[1.06]"
+              style={{ backgroundImage: "url('/images/sidebar-fruits-bg.webp')" }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/84 via-white/78 to-white/72 backdrop-blur-[1.5px]"
+            />
+
             {/* Drawer Header */}
-            <div className="p-4 px-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+            <div className="relative z-10 p-4 px-5 border-b border-slate-200/70 flex items-center justify-between bg-white/70 backdrop-blur-xs">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 via-pink-500 to-emerald-500 flex items-center justify-center text-white shadow-sm">
                   <Heart className="w-4 h-4 fill-white" />
@@ -179,7 +190,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
 
             {/* Quick Actions Bar */}
             {(onNewPatient || onNewAppointment) && (
-              <div className="grid grid-cols-2 gap-2 p-4 bg-emerald-50/50 border-b border-emerald-100/60">
+              <div className="relative z-10 grid grid-cols-2 gap-2 p-4 bg-emerald-50/70 backdrop-blur-xs border-b border-emerald-100/70">
                 {onNewPatient && (
                   <button
                     onClick={() => {
@@ -208,7 +219,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
             )}
 
             {/* Navigation List */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-1.5 divide-y divide-slate-100/80">
+            <div className="relative z-10 flex-1 overflow-y-auto p-4 space-y-1.5 divide-y divide-slate-100/80">
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 pt-1 pb-1">
                 Todas as Seções do Sistema
               </div>
@@ -255,7 +266,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
 
             {/* PWA Install Button (Mobile / Tablet) */}
             {!isInstalled && (
-              <div className="p-3 bg-emerald-50/80 border-t border-emerald-100/70">
+              <div className="relative z-10 p-3 bg-emerald-50/85 backdrop-blur-xs border-t border-emerald-100/70">
                 <button
                   type="button"
                   onClick={async () => {
@@ -278,7 +289,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
             )}
 
             {/* Profile & Logout Section */}
-            <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+            <div className="relative z-10 p-4 border-t border-slate-200/80 bg-white/88 backdrop-blur-md flex items-center justify-between">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
                   {initials || <UserIcon className="w-5 h-5" />}

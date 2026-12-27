@@ -138,10 +138,10 @@ export const AnamnesisForm: React.FC<AnamnesisFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Save action top bar */}
-      <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-        <div>
-          <h3 className="font-bold text-slate-800 text-base flex items-center gap-2">
-            <FileText className="w-5 h-5 text-emerald-600" />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div className="min-w-0">
+          <h3 className="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">
+            <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 shrink-0" />
             <span>Anamnese Clínica & Nutricional</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -149,10 +149,10 @@ export const AnamnesisForm: React.FC<AnamnesisFormProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
           {savedSuccess && (
-            <span className="text-xs font-bold text-emerald-600 flex items-center gap-1 animate-fade-in">
-              <CheckCircle2 className="w-4 h-4" />
+            <span className="text-xs font-bold text-emerald-600 flex items-center gap-1 animate-fade-in w-full sm:w-auto">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Anamnese salva!</span>
             </span>
           )}
@@ -160,18 +160,18 @@ export const AnamnesisForm: React.FC<AnamnesisFormProps> = ({
             <button
               type="button"
               onClick={handlePrintClick}
-              className="px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl transition-all flex items-center gap-2 cursor-pointer shadow-2xs hover:border-slate-300"
+              className="flex-1 sm:flex-none justify-center px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs hover:border-slate-300 whitespace-nowrap"
             >
-              <Printer className="w-4 h-4 text-emerald-600" />
-              <span>Imprimir / Gerar PDF</span>
+              <Printer className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Imprimir / PDF</span>
             </button>
           )}
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-sm shadow-emerald-600/20 transition-all flex items-center gap-2"
+            className="flex-1 sm:flex-none justify-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-sm shadow-emerald-600/20 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 shrink-0" />
             <span>{saving ? 'Salvando...' : 'Salvar Anamnese'}</span>
           </button>
         </div>

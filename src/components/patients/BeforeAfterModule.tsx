@@ -108,9 +108,9 @@ export const BeforeAfterModule: React.FC<BeforeAfterModuleProps> = ({
 
         <button
           onClick={handleOpenAdd}
-          className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-sm shadow-emerald-600/20 transition-all w-fit cursor-pointer"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 shrink-0" />
           <span>Adicionar Nova Foto</span>
         </button>
       </div>
@@ -185,14 +185,14 @@ export const BeforeAfterModule: React.FC<BeforeAfterModuleProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Left: Before */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-md border border-rose-200">
                   Foto Inicial (Antes)
                 </span>
                 <select
                   value={activeBeforePhoto?.id || ''}
                   onChange={(e) => setBeforePhotoId(e.target.value)}
-                  className="text-xs font-bold text-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 focus:outline-none"
+                  className="max-w-full text-xs font-bold text-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 focus:outline-none"
                 >
                   {filteredPhotos.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -276,14 +276,14 @@ export const BeforeAfterModule: React.FC<BeforeAfterModuleProps> = ({
 
             {/* Right: After */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
                   Foto Atual (Depois)
                 </span>
                 <select
                   value={activeAfterPhoto?.id || ''}
                   onChange={(e) => setAfterPhotoId(e.target.value)}
-                  className="text-xs font-bold text-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 focus:outline-none"
+                  className="max-w-full text-xs font-bold text-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 focus:outline-none"
                 >
                   {filteredPhotos.map((p) => (
                     <option key={p.id} value={p.id}>
