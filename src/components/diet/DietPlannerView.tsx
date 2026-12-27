@@ -707,24 +707,57 @@ export const DietPlannerView: React.FC<DietPlannerViewProps> = ({
           </div>
         </div>
 
-        {/* Live Macro Tracker Dashboard (Target vs Total Dieta) */}
+        {/* Live Macro Tracker Dashboard (Target vs Total Dieta — Metas Editáveis) */}
         <div className="bg-slate-50/80 p-4 rounded-xl border border-slate-200 space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-              <Sliders className="w-4 h-4 text-emerald-600" />
-              <span>Balanço Nutricional: Atual vs Meta Alvo</span>
-            </span>
-            <span className="text-xs text-slate-500">
-              {planTotals.calories} de {targetCalories} kcal planejadas
-            </span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <Sliders className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Balanço Nutricional: Atual vs Meta Alvo</span>
+              </span>
+              <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full">
+                Metas editáveis por paciente
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  const computedKcal = Math.round(targetProtein * 4 + targetCarbs * 4 + targetFats * 9);
+                  setTargetCalories(computedKcal);
+                }}
+                title="Recalcular Calorias (VET) automaticamente usando 4 kcal/g de Proteína, 4 kcal/g de Carboidrato e 9 kcal/g de Gordura"
+                className="text-[11px] font-bold text-emerald-700 bg-white hover:bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg transition-colors cursor-pointer flex items-center gap-1 shadow-2xs"
+              >
+                <Sparkles className="w-3 h-3 text-emerald-600" />
+                <span>Calcular VET pelos macros</span>
+              </button>
+              <span className="text-slate-500 font-medium">
+                {planTotals.calories} de <strong className="text-slate-700">{targetCalories}</strong> kcal planejadas
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
             {/* Calories */}
-            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
-              <div className="flex justify-between text-slate-500 mb-1">
-                <span className="font-semibold">Calorias (VET)</span>
-                <span className="font-bold text-slate-800">{planTotals.calories} / {targetCalories}</span>
+            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-2">
+              <div className="flex items-center justify-between gap-2 text-slate-500">
+                <span className="font-semibold shrink-0">Calorias (VET)</span>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-slate-800">{planTotals.calories}</span>
+                  <span className="text-slate-400">/</span>
+                  <input
+                    type="number"
+                    min={0}
+                    max={15000}
+                    step={50}
+                    aria-label="Meta de Calorias (VET)"
+                    value={targetCalories || ''}
+                    onChange={(e) => setTargetCalories(Math.max(0, Number(e.target.value) || 0))}
+                    className="w-16 px-1.5 py-0.5 text-right font-bold text-slate-800 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-md outline-none transition-all text-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  />
+                </div>
               </div>
               <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
@@ -738,16 +771,32 @@ export const DietPlannerView: React.FC<DietPlannerViewProps> = ({
                   }`}
                 />
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-[10px] text-slate-400">
                 Dif: {planTotals.calories - targetCalories} kcal
               </p>
             </div>
 
             {/* Protein */}
-            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
-              <div className="flex justify-between text-slate-500 mb-1">
-                <span className="font-semibold">Proteínas</span>
-                <span className="font-bold text-blue-700">{planTotals.protein}g / {targetProtein}g</span>
+            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-2">
+              <div className="flex items-center justify-between gap-2 text-slate-500">
+                <span className="font-semibold shrink-0">Proteínas</span>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-blue-700">{planTotals.protein}g</span>
+                  <span className="text-slate-400">/</span>
+                  <div className="relative flex items-center">
+                    <input
+                      type="number"
+                      min={0}
+                      max={1000}
+                      step={5}
+                      aria-label="Meta de Proteínas em gramas"
+                      value={targetProtein || ''}
+                      onChange={(e) => setTargetProtein(Math.max(0, Number(e.target.value) || 0))}
+                      className="w-14 pr-4 pl-1.5 py-0.5 text-right font-bold text-blue-700 bg-blue-50/50 hover:bg-white focus:bg-white border border-blue-200/80 hover:border-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-md outline-none transition-all text-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <span className="absolute right-1.5 text-[10px] font-bold text-blue-500 pointer-events-none">g</span>
+                  </div>
+                </div>
               </div>
               <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
@@ -755,16 +804,32 @@ export const DietPlannerView: React.FC<DietPlannerViewProps> = ({
                   className="h-full bg-blue-500 transition-all"
                 />
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-[10px] text-slate-400">
                 {Math.round((planTotals.protein * 4) / (planTotals.calories || 1) * 100)}% das kcal totais
               </p>
             </div>
 
             {/* Carbs */}
-            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
-              <div className="flex justify-between text-slate-500 mb-1">
-                <span className="font-semibold">Carboidratos</span>
-                <span className="font-bold text-emerald-700">{planTotals.carbs}g / {targetCarbs}g</span>
+            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-2">
+              <div className="flex items-center justify-between gap-2 text-slate-500">
+                <span className="font-semibold shrink-0">Carboidratos</span>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-emerald-700">{planTotals.carbs}g</span>
+                  <span className="text-slate-400">/</span>
+                  <div className="relative flex items-center">
+                    <input
+                      type="number"
+                      min={0}
+                      max={2000}
+                      step={5}
+                      aria-label="Meta de Carboidratos em gramas"
+                      value={targetCarbs || ''}
+                      onChange={(e) => setTargetCarbs(Math.max(0, Number(e.target.value) || 0))}
+                      className="w-14 pr-4 pl-1.5 py-0.5 text-right font-bold text-emerald-700 bg-emerald-50/50 hover:bg-white focus:bg-white border border-emerald-200/80 hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-md outline-none transition-all text-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <span className="absolute right-1.5 text-[10px] font-bold text-emerald-500 pointer-events-none">g</span>
+                  </div>
+                </div>
               </div>
               <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
@@ -772,16 +837,32 @@ export const DietPlannerView: React.FC<DietPlannerViewProps> = ({
                   className="h-full bg-emerald-500 transition-all"
                 />
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-[10px] text-slate-400">
                 {Math.round((planTotals.carbs * 4) / (planTotals.calories || 1) * 100)}% das kcal totais
               </p>
             </div>
 
             {/* Fats */}
-            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
-              <div className="flex justify-between text-slate-500 mb-1">
-                <span className="font-semibold">Gorduras / Lipídios</span>
-                <span className="font-bold text-amber-700">{planTotals.fats}g / {targetFats}g</span>
+            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-2">
+              <div className="flex items-center justify-between gap-2 text-slate-500">
+                <span className="font-semibold shrink-0">Gorduras</span>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold text-amber-700">{planTotals.fats}g</span>
+                  <span className="text-slate-400">/</span>
+                  <div className="relative flex items-center">
+                    <input
+                      type="number"
+                      min={0}
+                      max={500}
+                      step={5}
+                      aria-label="Meta de Gorduras em gramas"
+                      value={targetFats || ''}
+                      onChange={(e) => setTargetFats(Math.max(0, Number(e.target.value) || 0))}
+                      className="w-14 pr-4 pl-1.5 py-0.5 text-right font-bold text-amber-700 bg-amber-50/50 hover:bg-white focus:bg-white border border-amber-200/80 hover:border-amber-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-md outline-none transition-all text-xs [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <span className="absolute right-1.5 text-[10px] font-bold text-amber-600 pointer-events-none">g</span>
+                  </div>
+                </div>
               </div>
               <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
@@ -789,7 +870,7 @@ export const DietPlannerView: React.FC<DietPlannerViewProps> = ({
                   className="h-full bg-amber-400 transition-all"
                 />
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-[10px] text-slate-400">
                 Fibras totais: {planTotals.fiber}g
               </p>
             </div>

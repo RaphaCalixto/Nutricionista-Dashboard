@@ -134,63 +134,107 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Total Patients */}
         <div
           onClick={() => onNavigate('patients')}
-          className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-xs transition-all cursor-pointer group"
+          className="relative overflow-hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-xs transition-all cursor-pointer group"
         >
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Pacientes Ativos</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <Users className="w-4 h-4" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-cover bg-right bg-no-repeat opacity-60 group-hover:scale-105 transition-transform duration-500"
+            style={{ backgroundImage: "url('/images/kpi-patients-bg.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/82 to-white/45 backdrop-blur-[0.5px]"
+          />
+          <div className="relative z-10">
+            <div className="flex items-center justify-between text-slate-500 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider">Pacientes Ativos</span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50/90 backdrop-blur-xs text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors shadow-2xs border border-emerald-100">
+                <Users className="w-4 h-4" />
+              </div>
             </div>
+            <p className="text-3xl font-black text-slate-800">{activePatients.length}</p>
+            <span className="text-[11px] text-slate-500 font-medium mt-1 block">Total cadastrados: {patients.length}</span>
           </div>
-          <p className="text-3xl font-black text-slate-800">{activePatients.length}</p>
-          <span className="text-[11px] text-slate-400 mt-1 block">Total cadastrados: {patients.length}</span>
         </div>
 
         {/* Today's Appointments */}
         <div
           onClick={() => onNavigate('schedule')}
-          className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-xs transition-all cursor-pointer group"
+          className="relative overflow-hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-xs transition-all cursor-pointer group"
         >
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Consultas Hoje</span>
-            <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              <Calendar className="w-4 h-4" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-cover bg-right bg-no-repeat opacity-60 group-hover:scale-105 transition-transform duration-500"
+            style={{ backgroundImage: "url('/images/kpi-today-bg.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/82 to-white/45 backdrop-blur-[0.5px]"
+          />
+          <div className="relative z-10">
+            <div className="flex items-center justify-between text-slate-500 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider">Consultas Hoje</span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50/90 backdrop-blur-xs text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors shadow-2xs border border-blue-100">
+                <Calendar className="w-4 h-4" />
+              </div>
             </div>
+            <p className="text-3xl font-black text-slate-800">{todayAppointments.length}</p>
+            <span className="text-[11px] text-emerald-700 font-semibold mt-1 block">
+              {todayAppointments.filter((a) => a.status === 'confirmed').length} confirmadas
+            </span>
           </div>
-          <p className="text-3xl font-black text-slate-800">{todayAppointments.length}</p>
-          <span className="text-[11px] text-emerald-600 font-semibold mt-1 block">
-            {todayAppointments.filter((a) => a.status === 'confirmed').length} confirmadas
-          </span>
         </div>
 
         {/* Diet Plans */}
         <div
           onClick={() => onNavigate('diet_planner')}
-          className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-xs transition-all cursor-pointer group"
+          className="relative overflow-hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-xs transition-all cursor-pointer group"
         >
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Dietas Criadas</span>
-            <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-colors">
-              <UtensilsCrossed className="w-4 h-4" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-cover bg-right bg-no-repeat opacity-60 group-hover:scale-105 transition-transform duration-500"
+            style={{ backgroundImage: "url('/images/kpi-diets-bg.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/82 to-white/45 backdrop-blur-[0.5px]"
+          />
+          <div className="relative z-10">
+            <div className="flex items-center justify-between text-slate-500 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider">Dietas Criadas</span>
+              <div className="w-8 h-8 rounded-xl bg-teal-50/90 backdrop-blur-xs text-teal-600 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-colors shadow-2xs border border-teal-100">
+                <UtensilsCrossed className="w-4 h-4" />
+              </div>
             </div>
+            <p className="text-3xl font-black text-slate-800">{dietPlansCount || 4}</p>
+            <span className="text-[11px] text-slate-500 font-medium mt-1 block">Com cálculo TACO & API</span>
           </div>
-          <p className="text-3xl font-black text-slate-800">{dietPlansCount || 4}</p>
-          <span className="text-[11px] text-slate-400 mt-1 block">Com cálculo TACO & API</span>
         </div>
 
         {/* Total Appointments in Agenda */}
         <div
           onClick={() => onNavigate('schedule')}
-          className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-xs transition-all cursor-pointer group"
+          className="relative overflow-hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-xs transition-all cursor-pointer group"
         >
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Total na Agenda</span>
-            <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors">
-              <Clock className="w-4 h-4" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-cover bg-right bg-no-repeat opacity-60 group-hover:scale-105 transition-transform duration-500"
+            style={{ backgroundImage: "url('/images/kpi-agenda-bg.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/82 to-white/45 backdrop-blur-[0.5px]"
+          />
+          <div className="relative z-10">
+            <div className="flex items-center justify-between text-slate-500 mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider">Total na Agenda</span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50/90 backdrop-blur-xs text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors shadow-2xs border border-purple-100">
+                <Clock className="w-4 h-4" />
+              </div>
             </div>
+            <p className="text-3xl font-black text-slate-800">{appointments.length}</p>
+            <span className="text-[11px] text-slate-500 font-medium mt-1 block">Atendimentos cadastrados</span>
           </div>
-          <p className="text-3xl font-black text-slate-800">{appointments.length}</p>
-          <span className="text-[11px] text-slate-400 mt-1 block">Atendimentos cadastrados</span>
         </div>
       </div>
 
