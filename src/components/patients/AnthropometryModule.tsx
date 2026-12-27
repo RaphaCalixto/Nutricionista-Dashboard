@@ -251,23 +251,23 @@ export const AnthropometryModule: React.FC<AnthropometryModuleProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
           {onPrint && assessments.length > 0 && (
             <button
               onClick={onPrint}
               type="button"
-              className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl transition-all cursor-pointer shadow-2xs hover:border-slate-300"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl transition-all cursor-pointer shadow-2xs hover:border-slate-300 whitespace-nowrap"
             >
-              <Printer className="w-4 h-4 text-emerald-600" />
-              <span>Imprimir / Gerar PDF</span>
+              <Printer className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Imprimir / PDF</span>
             </button>
           )}
 
           <button
             onClick={handleOpenNew}
-            className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-sm shadow-emerald-600/20 transition-all cursor-pointer whitespace-nowrap"
           >
-            {showAddForm && !editingAssessmentId ? <ChevronUp className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            {showAddForm && !editingAssessmentId ? <ChevronUp className="w-4 h-4 shrink-0" /> : <Plus className="w-4 h-4 shrink-0" />}
             <span>{showAddForm && !editingAssessmentId ? 'Fechar Formulário' : 'Nova Avaliação Física'}</span>
           </button>
         </div>
