@@ -124,135 +124,136 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
-      {/* Top Breadcrumb & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <button
-          onClick={onBack}
-          className="flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors w-fit cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Voltar para Lista de Pacientes</span>
-        </button>
+    <div className="space-y-4 sm:space-y-5 animate-in fade-in duration-200">
+      {/* Compact Patient Header & Category Navigation Card (consistent across every section) */}
+      <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2.5 sm:space-y-3">
+        {/* Top Row: Back link + Compact Patient Identity + Edit/WhatsApp */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span>Voltar para Lista de Pacientes</span>
+          </button>
 
-        <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-700 font-black text-sm flex items-center justify-center overflow-hidden border border-emerald-200 shrink-0">
+                {patient.photoUrl ? (
+                  <img
+                    src={patient.photoUrl}
+                    alt={patient.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  patient.name
+                    .split(' ')
+                    .map((n) => n[0])
+                    .slice(0, 2)
+                    .join('')
+                    .toUpperCase()
+                )}
+              </div>
+
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <h2 className="text-sm sm:text-base font-black text-slate-800 tracking-tight truncate max-w-[140px] sm:max-w-[240px]">
+                    {patient.name}
+                  </h2>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                      patient.status === 'active'
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    {patient.status === 'active' ? 'Ativo' : 'Inativo'}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 leading-tight mt-0.5 truncate">
+                  <span>{age} anos</span>
+                  <span>•</span>
+                  <span className="sm:hidden">{patient.gender === 'male' ? 'Masc' : 'Fem'}</span>
+                  <span className="hidden sm:inline">{patient.gender === 'male' ? 'Masculino' : 'Feminino'}</span>
+                  {patient.occupation && (
+                    <span className="hidden md:inline truncate">• {patient.occupation}</span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                onClick={handleWhatsApp}
+                title={`WhatsApp: ${patient.phone}`}
+                className="flex items-center justify-center gap-1.5 h-8 px-2 sm:px-2.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200 transition-colors cursor-pointer"
+              >
+                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden md:inline">{patient.phone}</span>
+                <ExternalLink className="w-3 h-3 hidden md:inline" />
+              </button>
+
+              <button
+                onClick={() => onEditPatient(patient)}
+                className="w-8 h-8 flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200 cursor-pointer shrink-0"
+                title="Editar dados cadastrais"
+              >
+                <Edit2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Action Pills Row */}
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setShowEnergyModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 rounded-xl border border-amber-200 transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] sm:text-xs font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 rounded-full border border-amber-200 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Flame className="w-4 h-4 text-amber-600" />
+            <Flame className="w-3.5 h-3.5 text-amber-600 shrink-0" />
             <span>Calculadora Energética</span>
           </button>
 
           <button
             onClick={() => onOpenDietPlanner(patient)}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-full shadow-xs transition-colors cursor-pointer whitespace-nowrap"
           >
-            <UtensilsCrossed className="w-4 h-4" />
+            <UtensilsCrossed className="w-3.5 h-3.5 shrink-0" />
             <span>Montar Nova Dieta</span>
           </button>
         </div>
-      </div>
 
-      {/* Patient Header Card */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-800 font-black text-xl flex items-center justify-center overflow-hidden border-2 border-emerald-200 shrink-0">
-              {patient.photoUrl ? (
-                <img
-                  src={patient.photoUrl}
-                  alt={patient.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                patient.name
-                  .split(' ')
-                  .map((n) => n[0])
-                  .slice(0, 2)
-                  .join('')
-              )}
-            </div>
-
-            <div>
-              <div className="flex items-center gap-3">
-                <h2 className="text-2xl font-black text-slate-800 tracking-tight">
-                  {patient.name}
-                </h2>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    patient.status === 'active'
-                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                      : 'bg-slate-100 text-slate-600'
-                  }`}
-                >
-                  {patient.status === 'active' ? 'Ativo' : 'Inativo'}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-slate-500">
-                <span>{age} anos ({patient.birthDate})</span>
-                <span>•</span>
-                <span>{patient.gender === 'male' ? 'Masculino' : 'Feminino'}</span>
-                {patient.occupation && (
-                  <>
-                    <span>•</span>
-                    <span>{patient.occupation}</span>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handleWhatsApp}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200 transition-colors cursor-pointer"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>{patient.phone}</span>
-              <ExternalLink className="w-3 h-3 ml-0.5" />
-            </button>
-
-            <button
-              onClick={() => onEditPatient(patient)}
-              className="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200 cursor-pointer"
-              title="Editar dados cadastrais"
-            >
-              <Edit2 className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Tab Navigation including Antes & Depois */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 border-t border-slate-100 mt-6 pt-4 text-xs font-semibold">
+        {/* Compact Category Navigation Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 text-[10.5px] sm:text-xs font-semibold">
           {[
-            { id: 'overview', label: 'Visão Geral', icon: <User className="w-4 h-4" /> },
-            { id: 'anamnesis', label: 'Anamnese Clínica', icon: <FileText className="w-4 h-4" /> },
+            { id: 'overview', label: 'Visão Geral', icon: <User className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" /> },
+            { id: 'anamnesis', label: 'Anamnese Clínica', icon: <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" /> },
             {
               id: 'anthropometry',
               label: `Antropometria (${anthropometryList.length})`,
-              icon: <Activity className="w-4 h-4" />,
+              icon: <Activity className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />,
             },
             {
               id: 'diet_plans',
               label: `Planos Alimentares (${dietPlans.length})`,
-              icon: <UtensilsCrossed className="w-4 h-4" />,
+              icon: <UtensilsCrossed className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />,
             },
             {
               id: 'supplements',
               label: `Suplementação (${supplements.length})`,
-              icon: <Pill className="w-4 h-4" />,
+              icon: <Pill className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />,
             },
             {
               id: 'appointments',
               label: `Consultas (${patientAppointments.length})`,
-              icon: <Calendar className="w-4 h-4" />,
+              icon: <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />,
             },
             {
               id: 'before_after',
               label: `Antes & Depois (${photos.length})`,
-              icon: <Camera className="w-4 h-4" />,
+              icon: <Camera className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />,
             },
           ].map((tab) => {
             const isActive = activeTab === tab.id;
@@ -260,10 +261,10 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as TabKey)}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all cursor-pointer text-xs ${
+                className={`flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full transition-all cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'bg-emerald-600 text-white shadow-xs font-bold'
-                    : 'bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/80'
+                    : 'bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-slate-200/90'
                 }`}
               >
                 {tab.icon}
@@ -287,9 +288,9 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
               <button
                 type="button"
                 onClick={() => onPrintOverview(patient)}
-                className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl transition-all cursor-pointer shadow-2xs hover:border-slate-300"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl transition-all cursor-pointer shadow-2xs hover:border-slate-300"
               >
-                <Printer className="w-4 h-4 text-emerald-600" />
+                <Printer className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>Imprimir / Gerar PDF</span>
               </button>
             )}
@@ -520,16 +521,16 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
       {/* Tab 4: Diet Plans */}
       {activeTab === 'diet_plans' && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
             <div>
               <h3 className="font-bold text-slate-800 text-base">Planos Alimentares</h3>
               <p className="text-xs text-slate-500">Histórico de dietas prescritas para {patient.name}</p>
             </div>
             <button
               onClick={() => onOpenDietPlanner(patient)}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs cursor-pointer"
             >
-              <UtensilsCrossed className="w-4 h-4" />
+              <UtensilsCrossed className="w-4 h-4 shrink-0" />
               <span>Criar Novo Plano Alimentar</span>
             </button>
           </div>
@@ -565,19 +566,19 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
                       <p className="text-xs text-slate-400 mt-0.5">Criado em {plan.createdAt.split('T')[0]}</p>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                       <button
                         onClick={() => onPrintDietPlan(patient, plan)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
+                        className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
                       >
-                        <Printer className="w-3.5 h-3.5" />
-                        <span>Imprimir / Gerar PDF</span>
+                        <Printer className="w-3.5 h-3.5 shrink-0" />
+                        <span>Imprimir / PDF</span>
                       </button>
                       <button
                         onClick={() => onOpenDietPlanner(patient, plan)}
-                        className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors cursor-pointer"
+                        className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors cursor-pointer"
                       >
-                        <Edit2 className="w-3.5 h-3.5" />
+                        <Edit2 className="w-3.5 h-3.5 shrink-0" />
                         <span>Editar Plano</span>
                       </button>
                     </div>
@@ -626,21 +627,21 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
 
       {/* Tab 5: Supplements */}
       {activeTab === 'supplements' && (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h3 className="font-bold text-slate-800 text-base">Prescrição de Suplementos</h3>
               <p className="text-xs text-slate-500">Suplementação e fitoterápicos indicados para {patient.name}</p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               {onPrintSupplements && supplements.length > 0 && (
                 <button
                   type="button"
                   onClick={() => onPrintSupplements(patient, supplements)}
-                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors cursor-pointer shadow-2xs hover:border-slate-300"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors cursor-pointer shadow-2xs hover:border-slate-300"
                 >
-                  <Printer className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Imprimir / Gerar PDF</span>
+                  <Printer className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>Imprimir / PDF</span>
                 </button>
               )}
               {onSaveSupplement && (
@@ -649,9 +650,9 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
                     setSupplementToEdit(null);
                     setIsSupplementModalOpen(true);
                   }}
-                  className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-4 h-4 shrink-0" />
                   <span>Adicionar Suplemento</span>
                 </button>
               )}
@@ -730,8 +731,8 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
 
       {/* Tab 6: Appointments */}
       {activeTab === 'appointments' && (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h3 className="font-bold text-slate-800 text-base">Histórico de Consultas</h3>
               <p className="text-xs text-slate-500">Agendamentos e retornos de {patient.name}</p>
@@ -742,9 +743,9 @@ export const PatientDetailView: React.FC<PatientDetailViewProps> = ({
                   setAppointmentToEdit(null);
                   setIsAppointmentModalOpen(true);
                 }}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors cursor-pointer"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-4 h-4 shrink-0" />
                 <span>Agendar Nova Consulta</span>
               </button>
             )}

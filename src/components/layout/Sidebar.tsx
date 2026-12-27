@@ -75,9 +75,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
     .join('');
 
   return (
-    <aside className="hidden lg:flex w-64 bg-white border-r border-slate-200 flex-col h-screen fixed left-0 top-0 z-30 shadow-sm">
+    <aside className="hidden lg:flex w-64 bg-white border-r border-slate-200 flex-col h-screen fixed left-0 top-0 z-30 shadow-sm overflow-hidden">
+      {/* Subtle Fresh Fruits Background + Soft Frosted Filter */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-45 saturate-[1.08]"
+        style={{ backgroundImage: "url('/images/sidebar-fruits-bg.webp')" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/78 via-white/72 to-white/64 backdrop-blur-[1.5px]"
+      />
+
       {/* Brand Header */}
-      <div className="p-5 border-b border-slate-100 flex items-center gap-3">
+      <div className="relative z-10 p-5 border-b border-slate-200/70 flex items-center gap-3 bg-white/55 backdrop-blur-xs">
         <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-500 via-pink-500 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-pink-500/20 shrink-0">
           <Heart className="w-5 h-5 fill-white" />
         </div>
@@ -92,8 +103,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-        <div className="px-3 py-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+      <nav className="relative z-10 flex-1 p-3 space-y-1 overflow-y-auto">
+        <div className="px-3 py-2 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
           Menu Principal
         </div>
 
@@ -105,22 +116,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={() => onSelectTab(item.id)}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                 isActive
-                  ? 'bg-emerald-50 text-emerald-700 shadow-sm border border-emerald-200/60 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  ? 'bg-emerald-50/95 text-emerald-800 shadow-sm border border-emerald-200/80 font-semibold backdrop-blur-xs'
+                  : 'text-slate-700 hover:bg-white/80 hover:text-slate-900 hover:shadow-2xs'
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className={isActive ? 'text-emerald-600' : 'text-slate-400'}>
+                <span className={isActive ? 'text-emerald-600' : 'text-slate-500'}>
                   {item.icon}
                 </span>
                 <span>{item.label}</span>
               </div>
               {item.badge ? (
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100/80 text-emerald-800">
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100/90 text-emerald-800">
                   {item.badge}
                 </span>
               ) : isActive ? (
-                <ChevronRight className="w-4 h-4 text-emerald-500 opacity-60" />
+                <ChevronRight className="w-4 h-4 text-emerald-500 opacity-70" />
               ) : null}
             </button>
           );
@@ -157,21 +168,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Subscription Card */}
       {subscriptionStatus && (
-        <div className="pt-2">
+        <div className="relative z-10 pt-2">
           {subscriptionStatus.isPro ? (
-            <div className="mx-3 mb-2 p-2.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-500/15 to-amber-600/10 border border-amber-300/80 flex items-center justify-between">
+            <div className="mx-3 mb-2 p-2.5 rounded-xl bg-amber-50/92 backdrop-blur-xs border border-amber-300/80 flex items-center justify-between shadow-2xs">
               <div className="flex items-center gap-2">
                 <div className="w-6 h-6 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center shadow-xs">
                   <Crown className="w-3.5 h-3.5 fill-current" />
                 </div>
                 <span className="text-xs font-black text-amber-900">NutriPlan PRO</span>
               </div>
-              <span className="text-[10px] font-bold text-amber-700 bg-amber-100/70 px-1.5 py-0.5 rounded">Ativo</span>
+              <span className="text-[10px] font-bold text-amber-700 bg-amber-100/80 px-1.5 py-0.5 rounded">Ativo</span>
             </div>
           ) : subscriptionStatus.isExpired ? (
             <div
               onClick={onOpenSubscriptionModal}
-              className="mx-3 mb-2 p-3 rounded-2xl bg-rose-50 border border-rose-200 hover:border-rose-300 transition-all cursor-pointer shadow-2xs group"
+              className="mx-3 mb-2 p-3 rounded-2xl bg-rose-50/95 backdrop-blur-xs border border-rose-200 hover:border-rose-300 transition-all cursor-pointer shadow-2xs group"
             >
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-rose-800">
@@ -190,7 +201,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           ) : (
             <div
               onClick={onOpenSubscriptionModal}
-              className="mx-3 mb-2 p-3 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-slate-50 border border-emerald-200/80 hover:border-emerald-300 transition-all cursor-pointer shadow-2xs group"
+              className="mx-3 mb-2 p-3 rounded-2xl bg-white/90 backdrop-blur-xs border border-emerald-200/80 hover:border-emerald-300 transition-all cursor-pointer shadow-2xs group"
             >
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
@@ -222,7 +233,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       {/* User Mini Profile & Logout */}
-      <div className="p-3 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between gap-2">
+      <div className="relative z-10 p-3 border-t border-slate-200/70 bg-white/85 backdrop-blur-md flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center text-xs font-bold shadow-xs shrink-0">
             {initials || 'NC'}

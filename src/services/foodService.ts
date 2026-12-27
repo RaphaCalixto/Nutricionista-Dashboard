@@ -142,32 +142,84 @@ export async function deleteCustomFood(id: string): Promise<void> {
   } catch {}
 }
 
-export async function searchFoods(query: string, includeOnline: boolean = true): Promise<FoodItem[]> {
+export interface SearchFoodsOptions {
+  emptyLimit?: number;
+  maxLocalResults?: number;
+}
+
+function scoreFoodMatch(item: FoodItem, normalizedQuery: string, terms: string[]): number {
+  const normName = normalizeSearch(item.name);
+  const normCat = normalizeSearch(item.category);
+  let score = 0;
+
+  // Exact or prefix match gets top priority
+  if (normName === normalizedQuery) score += 100;
+  else if (normName.startsWith(normalizedQuery)) score += 45;
+  else if (normName.includes(normalizedQuery)) score += 20;
+
+  // All search terms present inside the food name (not just category)
+  if (terms.every((t) => normName.includes(t))) {
+    score += 20;
+    // Prefer term appearing at the beginning of a word in the name
+    const words = normName.split(/[^a-z0-9]+/);
+    if (terms.every((t) => words.some((w) => w.startsWith(t)))) {
+      score += 12;
+    }
+  } else if (terms.every((t) => (normName + ' ' + normCat).includes(t))) {
+    score += 5;
+  }
+
+  // Slightly favor curated core foods and combinations (cleaner names & household portions)
+  if (item.id.startsWith('combo-') || item.id.startsWith('ext-') || !item.id.startsWith('taco-off-')) {
+    score += 6;
+  }
+
+  // Tie-break toward shorter, cleaner names
+  score -= Math.min(normName.length * 0.08, 5);
+  return score;
+}
+
+export async function searchFoods(
+  query: string,
+  includeOnline: boolean = true,
+  options?: SearchFoodsOptions
+): Promise<FoodItem[]> {
   const customFoods = getCustomFoods();
 
   if (!query || query.trim().length === 0) {
-    return [...customFoods.slice(0, 10), ...TACO_FOODS.slice(0, 20)];
+    const allLocal = [...customFoods, ...TACO_FOODS];
+    if (options?.emptyLimit && options.emptyLimit > 0) {
+      return allLocal.slice(0, options.emptyLimit);
+    }
+    return allLocal;
   }
 
   const normalizedQuery = normalizeSearch(query);
-  const terms = normalizedQuery.split(/\s+/);
+  const terms = normalizedQuery.split(/\s+/).filter(Boolean);
 
   // 1. Search custom foods
-  const customMatches = customFoods.filter(item => {
-    const norm = normalizeSearch(item.name + ' ' + item.category);
-    return terms.every(t => norm.includes(t));
-  });
+  const customMatches = customFoods
+    .filter((item) => {
+      const norm = normalizeSearch(item.name + ' ' + item.category);
+      return terms.every((t) => norm.includes(t));
+    })
+    .sort((a, b) => scoreFoodMatch(b, normalizedQuery, terms) - scoreFoodMatch(a, normalizedQuery, terms));
 
-  // 2. Search local TACO database
-  const tacoMatches = TACO_FOODS.filter(item => {
-    const norm = normalizeSearch(item.name + ' ' + item.category);
-    return terms.every(t => norm.includes(t));
-  });
+  // 2. Search local TACO + Curated + Combinations database with relevance ranking
+  const tacoMatches = TACO_FOODS
+    .filter((item) => {
+      const norm = normalizeSearch(item.name + ' ' + item.category);
+      return terms.every((t) => norm.includes(t));
+    })
+    .sort((a, b) => scoreFoodMatch(b, normalizedQuery, terms) - scoreFoodMatch(a, normalizedQuery, terms));
 
-  const localResults = [...customMatches, ...tacoMatches];
+  let localResults = [...customMatches, ...tacoMatches];
+  if (options?.maxLocalResults && options.maxLocalResults > 0) {
+    localResults = localResults.slice(0, options.maxLocalResults);
+  }
 
-  // 3. Online fallback (Open Food Facts Brazilian database API) if needed or if few local results
-  if (includeOnline && query.length >= 3) {
+  // 3. Online fallback (Open Food Facts Brazilian database API) only when few local matches
+  if (includeOnline && normalizedQuery.length >= 3 && localResults.length < 10) {
     try {
       // Debounced or direct fetch with 2.5s timeout
       const controller = new AbortController();
