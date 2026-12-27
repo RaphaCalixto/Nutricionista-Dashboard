@@ -18,6 +18,7 @@ export const FoodDatabaseView: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [foods, setFoods] = useState<FoodItem[]>([...getCustomFoods(), ...TACO_FOODS]);
+  const [visibleCount, setVisibleCount] = useState(50);
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
   const [searching, setSearching] = useState(false);
 
@@ -26,6 +27,11 @@ export const FoodDatabaseView: React.FC = () => {
       setFoods([...cf, ...TACO_FOODS]);
     }).catch(() => {});
   }, []);
+
+  // Reset pagination whenever filters change
+  useEffect(() => {
+    setVisibleCount(50);
+  }, [searchTerm, selectedCategory]);
 
   // Debounced search
   useEffect(() => {
@@ -38,7 +44,7 @@ export const FoodDatabaseView: React.FC = () => {
       } finally {
         if (active) setSearching(false);
       }
-    }, 250);
+    }, 200);
 
     return () => {
       active = false;
@@ -49,13 +55,17 @@ export const FoodDatabaseView: React.FC = () => {
   const categories = useMemo(() => {
     const set = new Set<string>();
     TACO_FOODS.forEach((f) => set.add(f.category));
-    return ['all', ...Array.from(set)];
+    const comboCat = 'Combinações e Pratos Prontos';
+    const others = Array.from(set).filter((c) => c !== comboCat).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    return set.has(comboCat) ? ['all', comboCat, ...others] : ['all', ...others];
   }, []);
 
   const filteredFoods = useMemo(() => {
     if (selectedCategory === 'all') return foods;
     return foods.filter((f) => f.category === selectedCategory);
   }, [foods, selectedCategory]);
+
+  const displayedFoods = useMemo(() => filteredFoods.slice(0, visibleCount), [filteredFoods, visibleCount]);
 
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
@@ -116,9 +126,10 @@ export const FoodDatabaseView: React.FC = () => {
 
       {/* Foods Table / Grid */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-        <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
           <span className="text-xs font-bold text-slate-700">
-            Mostrando {filteredFoods.length} alimentos
+            Mostrando {displayedFoods.length} de {filteredFoods.length} alimentos
+            {searching ? ' (buscando...)' : ''}
           </span>
           <span className="text-[11px] text-slate-400 font-medium">Valores baseados em 100g do alimento</span>
         </div>
@@ -138,7 +149,9 @@ export const FoodDatabaseView: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
-              {filteredFoods.map((food) => (
+              {displayedFoods.map((food) => {
+                const isCombo = food.category === 'Combinações e Pratos Prontos';
+                return (
                 <tr key={food.id} className="hover:bg-slate-50/80 transition-colors">
                   <td className="py-3 px-4 font-bold text-slate-800">
                     <div>{food.name}</div>
@@ -156,22 +169,37 @@ export const FoodDatabaseView: React.FC = () => {
                   <td className="py-3 px-4 text-slate-600">{food.fiber} g</td>
                   <td className="py-3 px-4">
                     <span
-                      className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${
-                        food.source === 'taco'
+                      className={`text-[9px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${
+                        isCombo
+                          ? 'bg-amber-50 text-amber-800 border-amber-200'
+                          : food.source === 'taco'
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                           : food.source === 'custom'
                           ? 'bg-purple-50 text-purple-800 border-purple-200'
                           : 'bg-blue-50 text-blue-800 border-blue-200'
                       }`}
                     >
-                      {food.source === 'taco' ? 'TACO' : food.source === 'custom' ? 'Próprio' : 'API'}
+                      {isCombo ? 'Combinação' : food.source === 'taco' ? 'TACO' : food.source === 'custom' ? 'Próprio' : 'API'}
                     </span>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
+
+        {visibleCount < filteredFoods.length && (
+          <div className="p-4 border-t border-slate-100 flex justify-center bg-slate-50/40">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 50)}
+              className="px-5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold shadow-2xs transition-all cursor-pointer"
+            >
+              Carregar mais (+50) — {filteredFoods.length - visibleCount} restantes
+            </button>
+          </div>
+        )}
       </div>
 
       <CustomFoodModal

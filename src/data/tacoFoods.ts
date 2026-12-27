@@ -1,6 +1,16 @@
 import { FoodItem } from '../types';
+import tacoCompleteRaw from './tacoComplete.json';
+import { CURATED_EXTRA_AND_COMBO_FOODS } from './curatedExtraFoods';
 
-export const TACO_FOODS: FoodItem[] = [
+const normalizeFoodKey = (name: string): string =>
+  name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+const CORE_TACO_FOODS: FoodItem[] = [
   // CEREAIS E DERIVADOS
   {
     id: 'taco-1',
@@ -958,3 +968,24 @@ export const TACO_FOODS: FoodItem[] = [
     ]
   }
 ];
+
+// Unify original core categories to match standardized naming
+const CORE_NORMALIZED: FoodItem[] = CORE_TACO_FOODS.map((item) => {
+  if (item.category === 'Carnes e Ovos') {
+    const isEgg = normalizeFoodKey(item.name).includes('ovo') || normalizeFoodKey(item.name).includes('clara');
+    return { ...item, category: isEgg ? 'Ovos e Derivados' : 'Carnes e Derivados' };
+  }
+  return item;
+});
+
+const seenNames = new Set<string>();
+const combined: FoodItem[] = [];
+
+for (const item of [...CORE_NORMALIZED, ...CURATED_EXTRA_AND_COMBO_FOODS, ...(tacoCompleteRaw as FoodItem[])]) {
+  const key = normalizeFoodKey(item.name);
+  if (seenNames.has(key)) continue;
+  seenNames.add(key);
+  combined.push(item);
+}
+
+export const TACO_FOODS: FoodItem[] = combined;

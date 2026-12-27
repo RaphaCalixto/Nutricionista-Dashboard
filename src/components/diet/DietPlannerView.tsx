@@ -329,7 +329,7 @@ export const DietPlannerView: React.FC<DietPlannerViewProps> = ({
     const timer = setTimeout(async () => {
       setSearching(true);
       try {
-        const results = await searchFoods(searchQuery);
+        const results = await searchFoods(searchQuery, true, { emptyLimit: 40 });
         if (active) {
           setSearchResults(results);
         }
